@@ -1,0 +1,37 @@
+/* nav.css - icon tab navigation: glass pill bar on desktop, bottom tab bar on phones. */
+.topbar { gap: 1rem; padding: 0.55rem 1.1rem; }
+.topbar .brand { display: flex; align-items: center; gap: 0.55rem; color: #fff; text-decoration: none; font-size: 1.1rem; line-height: 1; }
+.brand span { display: flex; flex-direction: column; font-weight: 500; }
+.brand b { font-size: 1.3rem; letter-spacing: 0.02em; color: #d7c49c; }
+.brand svg { transition: transform 0.6s; }
+.brand:hover svg { transform: rotate(360deg); }
+
+.topbar nav.mainnav { flex: 1; justify-content: center; gap: 0.2rem; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.25); padding: 0.25rem; border-radius: 999px; flex-wrap: nowrap; flex-grow: 0; margin: 0 auto; }
+.mainnav a { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem 0.4rem 0.6rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; position: relative; }
+.mainnav a svg { transition: transform 0.25s; }
+.mainnav a:hover svg { transform: translateY(-2px) rotate(-8deg) scale(1.12); }
+.mainnav a.active { background: #fffdf7; color: #294b39; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); }
+.mainnav a.active svg { animation: nav-pop 0.4s ease; }
+.mainnav a.active::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 6px; height: 6px; border-radius: 50%; background: var(--pop); translate: -50% 0; }
+@keyframes nav-pop { 40% { transform: scale(1.35) rotate(-10deg); } }
+
+@media (max-width: 1000px) {
+  .mainnav a span { display: none; }
+  .mainnav a.active span { display: inline; }
+}
+
+/* Phones: fixed bottom tab bar */
+@media (max-width: 700px) {
+  .topbar { position: sticky; justify-content: space-between; }
+  .topbar nav.mainnav { position: fixed; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; margin: 0; z-index: 60; justify-content: space-around; border-radius: 22px; padding: 0.35rem; background: var(--grad); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); flex-grow: 1; }
+  .mainnav a { flex-direction: column; gap: 0.1rem; padding: 0.35rem 0; font-size: 0.58rem; border-radius: 14px; flex: 1 1 0; min-width: 0; justify-content: center; overflow: hidden; }
+  .mainnav a svg { width: 22px; height: 22px; }
+  .mainnav a span, .mainnav a.active span { display: inline; }
+  .mainnav a.active::after { display: none; }
+  main { padding-bottom: 6rem; }
+  .fab { bottom: 5.6rem; }
+  .assistant { bottom: 5.6rem; }
+  .brand span { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .brand:hover svg, .mainnav a.active svg, .mainnav a:hover svg { animation: none; transform: none; } }
+@media print { .mainnav { display: none !important; } }

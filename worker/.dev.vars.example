@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `wrangler dev` (local testing). Leave empty in git.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+ALLOWED_ORIGINS=http://localhost:5173

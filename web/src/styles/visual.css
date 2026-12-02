@@ -1,0 +1,112 @@
+/* visual.css - the "wow" layer: hero, illustrated cards, passport stamps, confetti, motion. */
+:root {
+  --grad: linear-gradient(135deg, #203b2c 0%, #385742 62%, #61755b 120%);
+  --shadow: 0 6px 20px rgba(36, 57, 42, 0.12);
+  --display: 'Trebuchet MS', 'Segoe UI Semibold', system-ui, sans-serif;
+}
+:root[data-theme='dark'] { --shadow: 0 6px 20px rgba(0, 0, 0, 0.45); --grad: linear-gradient(135deg, #17271d, #2c4632 65%, #405b43 130%); }
+:root[data-theme='contrast'] { --grad: #000; }
+
+h1, h2, h3, .brand, .eyebrow { font-family: var(--display); letter-spacing: -0.01em; }
+/* No "fixed" background: it forces a full repaint on every scroll and caused lag. */
+body { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 380px) no-repeat, var(--bg); }
+
+.topbar { background: var(--grad); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2); position: sticky; top: 0; z-index: 40; }
+.brand { font-size: 1.15rem; }
+.topbar nav a { transition: background 0.2s, transform 0.2s; }
+.topbar nav a:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+.topbar nav a.active { background: #fffdf7; color: #294b39; }
+
+.card { box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; }
+.grid > .card:hover { transform: translateY(-4px); }
+.btn { transition: transform 0.15s, filter 0.15s; font-weight: 600; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+.big-btn { padding: 0.8rem 1.6rem; font-size: 1.05rem; border-radius: 999px; }
+.btn.on-dark { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+
+/* ----- Hero ----- */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; align-items: center; background: var(--grad); color: #fff; border-radius: 24px; padding: 2.2rem; margin: 0.5rem 0 1.2rem; box-shadow: var(--shadow); overflow: hidden; position: relative; }
+.hero .btn:not(.ghost) { background: var(--brass); border-color: var(--brass); color: #26372e; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0.2rem 0; line-height: 1.05; }
+.hero h1 span { display: inline-block; animation: spin 8s linear infinite; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; opacity: 0.9; margin: 0; }
+.lead { font-size: 1.15rem; max-width: 100%; }
+.hero > * { min-width: 0; }
+.hero-art { margin-left: 1rem; }
+.hero-svg { width: 70%; }
+.hero-stats { list-style: none; display: flex; gap: 1.5rem; padding: 0; margin: 1.2rem 0 0; }
+.hero-stats li { display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 0.5rem 1rem; text-align: center; min-width: 5.2rem; }
+.hero-stats strong { font-size: 1.8rem; font-family: var(--display); }
+.hero-art { position: relative; min-height: 270px; }
+.hero-svg { position: absolute; width: 78%; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); height: auto; aspect-ratio: 2 / 1; }
+.hero-svg.a { top: 0; right: 0; transform: rotate(4deg); animation: float 6s ease-in-out infinite; }
+.hero-svg.b { top: 80px; left: 0; transform: rotate(-5deg); animation: float 7s ease-in-out -2s infinite; }
+.hero-svg.c { bottom: 0; right: 8%; transform: rotate(2deg); animation: float 8s ease-in-out -4s infinite; }
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cat-strip { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1rem; }
+.cat-strip a { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--card); border: 2px solid var(--c); color: var(--fg); text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s; }
+.cat-strip a:hover { background: var(--c); color: #fff; }
+
+.pillars .pillar { border-top: 6px solid var(--brand); text-align: center; }
+.pillar.p1 { border-color: var(--sage); } .pillar.p2 { border-color: var(--brass); } .pillar.p3 { border-color: #496d53; }
+.pillar .big { font-size: 2.6rem; }
+.picks { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.pick { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center; padding: 0.6rem; margin: 0; }
+.pick-art { width: 150px; height: 75px; border-radius: 10px; }
+.pick h3 { margin: 0.1rem 0; }
+.rank { background: var(--accent); color: #26372e; font-weight: 800; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.85rem; }
+
+/* ----- Illustrated cards ----- */
+.art { display: block; width: 100%; height: auto; }
+.place { padding: 0; overflow: hidden; }
+.place .card-art { aspect-ratio: 2 / 1; transition: transform 0.4s; }
+.place:hover .card-art { transform: scale(1.06); }
+.place a:has(> .card-art) { display: block; overflow: hidden; }
+.place-body { padding: 0.9rem 1rem 1rem; }
+.place-body h2 { margin: 0.4rem 0; font-size: 1.2rem; }
+.banner { position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 0.8rem; box-shadow: var(--shadow); }
+.banner-art { height: 220px; }
+.banner h1 { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 2.5rem 1.2rem 0.8rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+
+/* ----- Passport stamps ----- */
+.passport-cover { background: var(--grad); color: #fff; border-radius: 20px; padding: 1.2rem 1.5rem; box-shadow: var(--shadow); }
+.passport-cover h2, .passport-cover .muted { color: #fff; margin-top: 0; }
+.passport-cover .btn.ghost { color: #fff; border-color: #fff; }
+.passport-cover .bar {background: rgba(255, 255, 255, 0.3); height: 18px; }
+.passport-cover .bar > div { background: var(--brass); transition: width 0.8s; }
+.stamps { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); background: #f8f7ef; border: 2px solid #d5dacb; border-radius: 18px; padding: 1rem; box-shadow: inset 0 0 40px rgba(73, 97, 70, 0.1); }
+:root[data-theme='dark'] .stamps { background: #24352a; border-color: #3b4e3e; }
+:root[data-theme='contrast'] .stamps { background: #000; }
+.stamp { border: 0 !important; background: none; opacity: 1; transform: none; padding: 0; }
+.stamp .ink { width: 100%; height: auto; transition: transform 0.3s; opacity: 0.55; }
+.stamp.got .ink { opacity: 0.95; transform: rotate(var(--tilt, -3deg)); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15)); animation: slam 0.6s ease backwards; }
+.stamp a:hover .ink { transform: scale(1.08) rotate(0); }
+@keyframes slam { 0% { transform: scale(2.2) rotate(20deg); opacity: 0; } 60% { transform: scale(0.92); } 100% { opacity: 0.95; } }
+
+.badge.got { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 35%, var(--card)), var(--card)); border-color: var(--accent); }
+.badge .big { font-size: 2.6rem; }
+.badge.got .big { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+
+/* ----- Confetti ----- */
+.stamp-pop { position: relative; overflow: hidden; font-weight: 700; font-size: 1.1rem; padding: 1rem; }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -10px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { to { top: 110%; rotate: 540deg; opacity: 0.2; } }
+
+.why { border-radius: 12px; }
+.empty { background: var(--card); }
+.stats .card strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 1.4rem; }
+  .hero-art { min-height: 200px; }
+  .pick { grid-template-columns: 100px 1fr; }
+  .pick-art { width: 100px; height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-svg, .hero h1 span, .badge.got .big, .stamp.got .ink, .confetti i { animation: none !important; }
+}
+@media print { .hero, .banner { display: none !important; } }
